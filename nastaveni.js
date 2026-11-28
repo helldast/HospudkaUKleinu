@@ -45,7 +45,7 @@ window.WEB = {
       nazev: "Plněné bůčkové rolády",
       datum: "2026-12-05",
       cas: "od 17:00",
-      popis: "Bůček plněný čedarem a parmazánem, k tomu bramborová kaše. Porce si raději rezervujte – při rezervaci stolu napište do poznámky, kolik jich chcete.",
+      popis: "K roládám bramborová kaše s čedarem a parmazánem. Porce si raději rezervujte – při rezervaci stolu napište do poznámky, kolik jich chcete.",
       cena: "",
       foto: "",
       rezervace: "Plněné rolády – počet porcí: "
