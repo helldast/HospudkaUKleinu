@@ -315,11 +315,14 @@
       #menu[data-tab="jidlo"] .menu-skok:not(:has(a[data-col="jidlo"])) { display: none; }
       .mskup { scroll-margin-top: calc(var(--nav-h) + 130px); }
     }
-    /* long lists without prices (spirits): two columns of names on the phone */
+    /* long lists without prices (spirits): two columns of names */
+    .menu-book .mlist-2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
     @media (max-width: 600px) {
-      .menu-book .mlist-2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; }
+      .menu-book .mlist-2 { column-gap: 18px; }
       .menu-book .mlist-2 .mitem-name { font-size: 1.08rem; }
     }
+    /* PC with no food yet: the tally slip fills the food column instead of splitting the drinks */
+    #col-jidlo .listek { margin-top: 36px; }
 
     /* LÍSTEK: the waiter's tally slip */
     .listek {
@@ -377,7 +380,9 @@
     .ev-plakat:hover { background: var(--bg-alt); }
     .ev-plakat:disabled { opacity: .6; cursor: wait; }
     .ev-photo { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 10px; }
-    .ev-later { margin-top: 28px; }
+    .ev-later { max-width: 860px; margin: 36px auto 0; }
+    .ev-later-h { max-width: 860px; margin: 36px auto 0; padding-bottom: 10px; border-bottom: 1px solid var(--border); font-family: var(--font-d); font-size: 1.3rem; font-weight: 400; color: var(--text); }
+    .ev-later-h + .ev-later { margin-top: 0; }
     .ev-none { text-align: center; color: var(--muted); max-width: 560px; margin: 0 auto; }
     .ev-none b { display: block; font-family: var(--font-d); font-size: 1.7rem; color: var(--text); margin-bottom: 6px; }
 
@@ -655,6 +660,17 @@
     /* tablet: the small phone photo would be stretched and blurry, so use the full one */
     @media (min-width: 601px) and (max-width: 920px) {
       .hero-img[style] { background-image: var(--foto); }
+      /* buttons at their normal size, not stretched across the screen */
+      .hero-btns { justify-content: center; gap: 14px; }
+      .hero-btns .btn { flex: none; padding: 13px 30px; font-size: .84rem; letter-spacing: .06em; }
+      /* use the width: cards side by side, contact beside the map, the photo trio as on PC */
+      .rc-grid { grid-template-columns: 1fr 1fr; }
+      .contact-grid { grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+      .photo-mosaic { display: grid; grid-template-columns: 1fr 1fr; overflow: visible; margin: 0; padding: 0; }
+      .photo-mosaic .ph { max-width: none; scroll-snap-align: none; }
+      .photo-mosaic .ph:nth-child(1) { grid-row: span 2; aspect-ratio: auto; min-height: 100%; }
+      .photo-mosaic .ph:nth-child(2), .photo-mosaic .ph:nth-child(3) { aspect-ratio: 4/3; }
+      .ph[style] { background-image: var(--foto); }
     }
     @media (max-width: 600px) {
       /* phone: tighter board, so most of it fits on the first screen */

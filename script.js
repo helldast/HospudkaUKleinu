@@ -112,8 +112,14 @@
    boxJ.innerHTML = jidlo.length ? jidlo.map(skupina).join('') : brzy('Jídelní lístek právě dokončujeme. Doplníme ho už brzy.');
 
    // the tally slip goes right under the beer
+   // (on PC with no food menu yet it sits in the empty food column, so the two sides stay balanced)
    const listek = document.querySelector('.listek');
-   if (listek && pivo) $(slug(pivo.skupina)).after(listek);
+   if (listek && pivo) {
+     const pc = matchMedia('(min-width: 921px)');
+     const umisti = () => { if (pc.matches && !jidlo.length) boxJ.append(listek); else $(slug(pivo.skupina)).after(listek); };
+     umisti();
+     pc.addEventListener('change', umisti);
+   }
 
    const vse = [...napoje.map((g) => [g, 'napoje']), ...jidlo.map((g) => [g, 'jidlo'])];
    if (vse.length > 1) $('menuSkok').innerHTML = vse.map(([g, col]) => `<a href="#${slug(g.skupina)}" data-col="${col}">${esc(g.skupina)}</a>`).join('');
@@ -176,7 +182,7 @@
        </div>
        ${a.foto ? `<img class="ev-photo" src="${esc(a.foto)}" alt="${esc(a.nazev)}" loading="lazy">` : ''}
      </article>
-     ${rest.length ? `<div class="mlist ev-later">${rest.slice(0, 5).map((e) => `
+     ${rest.length ? `<h3 class="ev-later-h">Další akce</h3><div class="mlist ev-later">${rest.slice(0, 5).map((e) => `
        <div class="mitem">
          <div>
            <div class="mitem-name">${esc(e.nazev)}</div>
