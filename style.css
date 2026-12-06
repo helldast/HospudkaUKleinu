@@ -540,6 +540,14 @@
     .ci-val a:hover { text-decoration: underline; }
     .ci-val a.ci-odkaz { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; font-weight: 600; }
     .ci-val a.ci-odkaz:hover { text-decoration-thickness: 2px; }
+    /* holiday hours under the usual ones */
+    .svatky { margin-top: 10px; padding: 12px 16px; background: var(--bg-alt); border: 1px solid var(--border); border-radius: 10px; max-width: 280px; }
+    .svatky-h { font-family: var(--font-d); font-size: 1.05rem; color: var(--text); margin-bottom: 4px; }
+    .svatky dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 18px; font-size: .9rem; }
+    .svatky dt { color: var(--muted); }
+    .svatky dd { color: var(--text); font-weight: 500; font-variant-numeric: tabular-nums; }
+    .svatky dd b { color: var(--copper); font-weight: 600; }
+    .tabule-cas a { color: var(--gold); text-underline-offset: 3px; }
 
 
     .mapa-wrap { min-width: 0; text-align: center; }

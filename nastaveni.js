@@ -16,6 +16,22 @@ window.WEB = {
   /* Datum znovuotevření. Do tohoto dne web ukazuje, že se otevírá. */
   otevreni: "2026-11-20",
 
+  /* ── JINÁ OTEVÍRACÍ DOBA (svátky) ──────────────────────────────
+     Ukáže se v Kontaktu a na tabuli od data "ukazatOd" a po posledním
+     dni sama zmizí. cas: "" znamená zavřeno. Na Velikonoce stačí
+     přepsat název, odkaz a dny. */
+  svatky: {
+    nazev: "Vánoce",
+    odkaz: "Vánoční otevírací doba",   // odkaz na tabuli před svátky
+    ukazatOd: "2026-12-06",
+    dny: [
+      { datum: "2026-12-23", cas: "15:00 – 22:00" },
+      { datum: "2026-12-24", cas: "10:00 – 15:00" },
+      { datum: "2026-12-25", cas: "" },
+      { datum: "2026-12-26", cas: "15:00 – 22:00" }
+    ]
+  },
+
   /* ── SPECIÁLNÍ AKCE ────────────────────────────────────────────
      Přidej nový blok do seznamu. Web je sám seřadí podle data
      a akce, které už proběhly, schová.
@@ -28,8 +44,10 @@ window.WEB = {
        popis: "Čerstvá makrela z grilu, dokud nedojde.",   // nepovinné
        cena: "189 Kč",               // nepovinné
        foto: "assets/makrela.jpg",   // nepovinné
-       rezervace: "Makrela – počet porcí: "   // nepovinné: přidá tlačítko „Rezervovat porce“,
+       rezervace: "Makrela – počet porcí: ",  // nepovinné: přidá tlačítko „Rezervovat porce“,
                                                // které otevře rezervaci stolu s tímto textem v poznámce
+       potvrzeno: false              // nepovinné: false = akce zatím jen možná; nebude ve zlatém
+                                     // pruhu nahoře a v seznamu akcí se ukáže i její popis
      },
   */
   akce: [
@@ -53,10 +71,19 @@ window.WEB = {
     {
       nazev: "Kolena, saxofon a mistr za pípou",
       datum: "2026-12-11",
-      cas: "",
-      popis: "V pátek 11. 12. vám natočí mistr výčepní, zahraje živý saxofon a upečeme kolena. Stavte se.",
+      cas: "od 18:00",
+      popis: "V pátek 11. 12. vám natočí mistr výčepní, zahraje živý saxofon a upečeme kolena (750 g). Stavte se.",
       cena: "",
       foto: ""
+    },
+    {
+      nazev: "Silvestr u Kleinů",
+      datum: "2026-12-31",
+      cas: "",
+      popis: "V případě zájmu si místo rezervujte u obsluhy.",
+      cena: "",
+      foto: "",
+      potvrzeno: false
     }
   ],
 

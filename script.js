@@ -152,6 +152,32 @@
    if (M.poznamka) { $('menuPozn').textContent = M.poznamka; $('menuPozn').hidden = false; }
  })();
 
+ /* --- holiday opening hours: from "ukazatOd" until the last day, then gone --- */
+ (function svatky() {
+   const S = WEB.svatky;
+   if (!S || !Array.isArray(S.dny)) return;
+   const dny = S.dny.filter((d) => d && validDate(d.datum) && d.datum >= today).sort((a, b) => a.datum.localeCompare(b.datum));
+   if (!dny.length || (validDate(S.ukazatOd) && today < S.ukazatOd)) return;
+   const den = (d) => fmt(d.datum, { weekday: 'short', day: 'numeric', month: 'numeric' });
+   const kdy = (d) => d.cas ? esc(d.cas) : '<b>zavřeno</b>';
+   const nazev = esc(S.nazev || 'Svátky');
+   const kratce = (t) => t.replace(/:00/g, '').replace(/\s*–\s*/, '–');   // "10:00 – 15:00" -> "10–15"
+
+   // Kontakt: a small table under the usual hours
+   const box = $('svatkyKontakt');
+   if (box) {
+     box.innerHTML = `<p class="svatky-h">${nazev}</p><dl>${dny.map((d) => `<dt>${den(d)}</dt><dd>${kdy(d)}</dd>`).join('')}</dl>`;
+     box.hidden = false;
+   }
+   // the board: today's real hours, and a pointer to the list
+   const cas = $('tabuleCas');
+   if (cas) {
+     const dnes = dny.find((d) => d.datum === today);
+     if (dnes) cas.textContent = dnes.cas ? `Dnes otevřeno ${kratce(dnes.cas)}` : 'Dnes zavřeno';
+     else cas.innerHTML = `Otevřeno denně 15–22 · <a href="#kontakt">${esc(S.odkaz || 'Otevírací doba o svátcích')}</a>`;
+   }
+ })();
+
  /* --- special events --- */
  const upcoming = (WEB.akce || [])
    .filter((a) => a && a.nazev && validDate(a.datum) && a.datum >= today)
@@ -186,7 +212,7 @@
        <div class="mitem">
          <div>
            <div class="mitem-name">${esc(e.nazev)}</div>
-           <div class="mitem-detail">${esc([e.cas, e.cena].filter(Boolean).join(' · '))}</div>
+           <div class="mitem-detail">${esc([e.cas, e.cena, e.potvrzeno === false ? e.popis : ''].filter(Boolean).join(' · '))}</div>
          </div>
          <div class="mitem-price">${fmt(e.datum, { weekday: 'short', day: 'numeric', month: 'numeric' })}</div>
        </div>`).join('')}</div>` : ''}`;
@@ -325,9 +351,9 @@
    setTimeout(() => URL.revokeObjectURL(url), 10000);
  }
 
- /* --- news strip: always the next event, hidden when there is none --- */
- if (upcoming.length) {
-   const next = upcoming[0];
+ /* --- news strip: the next confirmed event, hidden when there is none --- */
+ const next = upcoming.find((a) => a.potvrzeno !== false);
+ if (next) {
    $('strip').hidden = false;
    $('strip').textContent = `${next.nazev} · ${fmt(next.datum, { weekday: 'long', day: 'numeric', month: 'long' })}`;
  } else {
