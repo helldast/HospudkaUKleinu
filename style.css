@@ -365,6 +365,7 @@
     .ev-desc { margin-top: 8px; color: var(--muted); }
     .ev-meta { margin-top: 10px; font-size: .9rem; font-weight: 600; color: var(--copper); }
     .ev-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .ev-btns:not(:has(*)) { display: none; }
     .ev-rez {
       display: inline-flex; align-items: center; padding: 8px 16px; min-height: 40px;
       font: 600 .9rem var(--font-b); color: var(--dark); background: var(--gold-deep);

@@ -16,6 +16,10 @@ window.WEB = {
   /* Datum znovuotevření. Do tohoto dne web ukazuje, že se otevírá. */
   otevreni: "2026-11-20",
 
+  /* Tlačítko „Stáhnout plakát“ u akce (vytvoří obrázek plakátu).
+     true = zapnuté, false = schované. */
+  plakat: false,
+
   /* ── JINÁ OTEVÍRACÍ DOBA (svátky) ──────────────────────────────
      Ukáže se v Kontaktu a na tabuli od data "ukazatOd" a po posledním
      dni sama zmizí. cas: "" znamená zavřeno. Na Velikonoce stačí
@@ -74,6 +78,14 @@ window.WEB = {
       cas: "od 18:00",
       popis: "V pátek 11. 12. vám natočí mistr výčepní, zahraje živý saxofon a upečeme kolena (750 g). Stavte se.",
       cena: "",
+      foto: ""
+    },
+    {
+      nazev: "Vánoční Gutův kvíz",
+      datum: "2026-12-16",
+      cas: "od 18:00",
+      popis: "Týmy po 4 a více hráčích, nejlepší čekají odměny. Info na 702 885 229.",
+      cena: "90 Kč / hráč",
       foto: ""
     },
     {

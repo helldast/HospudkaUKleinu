@@ -203,7 +203,7 @@
          ${meta ? `<p class="ev-meta">${esc(meta)}</p>` : ''}
          <div class="ev-btns">
            ${a.rezervace ? `<a class="ev-rez" href="/rezervace?${new URLSearchParams({ datum: a.datum, cas: ((a.cas || '').match(/\d{1,2}:\d{2}/) || [''])[0], pozn: a.rezervace })}">Rezervovat porce</a>` : ''}
-           <button type="button" class="ev-plakat" id="evPlakat">Stáhnout plakát</button>
+           ${WEB.plakat ? '<button type="button" class="ev-plakat" id="evPlakat">Stáhnout plakát</button>' : ''}
          </div>
        </div>
        ${a.foto ? `<img class="ev-photo" src="${esc(a.foto)}" alt="${esc(a.nazev)}" loading="lazy">` : ''}
@@ -218,6 +218,7 @@
        </div>`).join('')}</div>` : ''}`;
 
    const btn = $('evPlakat');
+   if (!btn) return;   // poster button switched off in nastaveni.js
    btn.addEventListener('click', async () => {
      const label = btn.textContent;
      btn.disabled = true;
