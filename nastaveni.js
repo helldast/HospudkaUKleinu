@@ -89,6 +89,15 @@ window.WEB = {
       foto: ""
     },
     {
+      nazev: "Kotlíkový pivní guláš",
+      datum: "2026-12-19",
+      cas: "od 16:00",
+      popis: "Guláš z kotlíku (400 ml) s chlebem. Porce si raději rezervujte – při rezervaci stolu napište do poznámky, kolik jich chcete.",
+      cena: "",
+      foto: "",
+      rezervace: "Pivní guláš – počet porcí: "
+    },
+    {
       nazev: "Silvestr u Kleinů",
       datum: "2026-12-31",
       cas: "",

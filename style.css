@@ -384,6 +384,8 @@
     .ev-later { max-width: 860px; margin: 36px auto 0; }
     .ev-later-h { max-width: 860px; margin: 36px auto 0; padding-bottom: 10px; border-bottom: 1px solid var(--border); font-family: var(--font-d); font-size: 1.3rem; font-weight: 400; color: var(--text); }
     .ev-later-h + .ev-later { margin-top: 0; }
+    .ev-rez-maly { display: inline-block; margin-top: 4px; padding: 4px 0; font-size: .88rem; font-weight: 600; color: var(--gold-ink); text-decoration: underline; text-underline-offset: 3px; }
+    .ev-rez-maly:hover { color: var(--dark); }
     .ev-none { text-align: center; color: var(--muted); max-width: 560px; margin: 0 auto; }
     .ev-none b { display: block; font-family: var(--font-d); font-size: 1.7rem; color: var(--text); margin-bottom: 6px; }
 

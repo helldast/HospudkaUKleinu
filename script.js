@@ -189,6 +189,8 @@
      box.innerHTML = '<p class="ev-none"><b>Další akci právě chystáme</b>Termíny tady najdete, jakmile budou jisté.</p>';
      return;
    }
+   // the reservation form, filled in with the event's date, time and note
+   const rezOdkaz = (e) => '/rezervace?' + new URLSearchParams({ datum: e.datum, cas: ((e.cas || '').match(/\d{1,2}:\d{2}/) || [''])[0], pozn: e.rezervace });
    const [a, ...rest] = upcoming;
    const meta = [a.cas, a.cena].filter(Boolean).join(' · ');
    box.innerHTML = `
@@ -202,7 +204,7 @@
          ${a.popis ? `<p class="ev-desc">${esc(a.popis)}</p>` : ''}
          ${meta ? `<p class="ev-meta">${esc(meta)}</p>` : ''}
          <div class="ev-btns">
-           ${a.rezervace ? `<a class="ev-rez" href="/rezervace?${new URLSearchParams({ datum: a.datum, cas: ((a.cas || '').match(/\d{1,2}:\d{2}/) || [''])[0], pozn: a.rezervace })}">Rezervovat porce</a>` : ''}
+           ${a.rezervace ? `<a class="ev-rez" href="${rezOdkaz(a)}">Rezervovat porce</a>` : ''}
            ${WEB.plakat ? '<button type="button" class="ev-plakat" id="evPlakat">Stáhnout plakát</button>' : ''}
          </div>
        </div>
@@ -213,6 +215,7 @@
          <div>
            <div class="mitem-name">${esc(e.nazev)}</div>
            <div class="mitem-detail">${esc([e.cas, e.cena, e.potvrzeno === false ? e.popis : ''].filter(Boolean).join(' · '))}</div>
+           ${e.rezervace ? `<a class="ev-rez-maly" href="${rezOdkaz(e)}">Rezervovat porce →</a>` : ''}
          </div>
          <div class="mitem-price">${fmt(e.datum, { weekday: 'short', day: 'numeric', month: 'numeric' })}</div>
        </div>`).join('')}</div>` : ''}`;
