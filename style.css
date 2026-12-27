@@ -414,6 +414,8 @@
     }
     .ocard-name { font-family: var(--font-d); font-size: 1.5rem; line-height: 1.2; font-weight: 400; color: var(--text); }
     .ocard-detail { font-size: .92rem; color: var(--muted); text-align: right; }
+    .ocard-desc { font-size: .88rem; line-height: 1.45; color: var(--muted); margin-top: 4px; }
+    .ocard-detail { white-space: nowrap; }
 
     /* PC: heading and food on the left, form on the right */
     @media (min-width: 921px) {
