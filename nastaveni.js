@@ -25,14 +25,13 @@ window.WEB = {
      dni sama zmizí. cas: "" znamená zavřeno. Na Velikonoce stačí
      přepsat název, odkaz a dny. */
   svatky: {
-    nazev: "Vánoce",
-    odkaz: "Vánoční otevírací doba",   // odkaz na tabuli před svátky
-    ukazatOd: "2026-12-06",
+    nazev: "Silvestr a Nový rok",
+    odkaz: "Otevírací doba na Silvestra a Nový rok",   // odkaz na tabuli před svátky
+    ukazatOd: "2026-12-29",
     dny: [
-      { datum: "2026-12-23", cas: "15:00 – 22:00" },
-      { datum: "2026-12-24", cas: "10:00 – 15:00" },
-      { datum: "2026-12-25", cas: "" },
-      { datum: "2026-12-26", cas: "15:00 – 22:00" }
+      { datum: "2026-12-31", cas: "17:00 – 2:00" },
+      { datum: "2027-01-01", cas: "" },
+      { datum: "2027-01-02", cas: "od 15:00" }
     ]
   },
 
@@ -100,11 +99,10 @@ window.WEB = {
     {
       nazev: "Silvestr u Kleinů",
       datum: "2026-12-31",
-      cas: "",
-      popis: "V případě zájmu si místo rezervujte u obsluhy.",
+      cas: "od 17:00",
+      popis: "Občerstvení si vezměte vlastní, alkohol i nealko pouze od nás. Novoroční přípitek zdarma.",
       cena: "",
-      foto: "",
-      potvrzeno: false
+      foto: ""
     }
   ],
 
